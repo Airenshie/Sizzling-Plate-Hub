@@ -1,219 +1,121 @@
+// ===============================
+// SIZZLING PLATE HUB - script.js
+// ===============================
 
-"use strict";
+const $ = (id) => document.getElementById(id);
 
-/* =========================================
-   SIZZLING PLATE HUB
-   COMPLETE ONLINE ORDERING SYSTEM
-========================================= */
-
-const $ = id => document.getElementById(id);
-
-const STORAGE = {
-  menu: "sizzlingMenu",
-  orders: "sizzlingOrders",
-  customers: "sizzlingCustomers",
-  cart: "sizzlingCart",
-  currentUser: "sizzlingCurrentUser",
-  admin: "sizzlingAdminLoggedIn"
+const KEYS = {
+  menu: "sph_menu",
+  orders: "sph_orders",
+  customers: "sph_customers",
+  currentUser: "sph_current_user"
 };
 
-const ADMIN_USERNAME = "admin";
-const ADMIN_PASSWORD = "sizzling123";
-const PACKAGING_FEE = 15;
-
-/* =========================================
-   REAL FOOD PHOTOS
-========================================= */
-
-const FOOD_PHOTOS = {
-  hero: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1000&q=90",
-
-  sisig: "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=700&q=85",
-
-  beef: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=700&q=85",
-
-  chicken: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=700&q=85",
-
-  shrimp: "https://images.unsplash.com/photo-1565680018434-b583b0b4f5d2?auto=format&fit=crop&w=700&q=85",
-
-  rice: "https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=700&q=85",
-
-  drink: "https://images.unsplash.com/photo-1544145945-f90425340c7e?auto=format&fit=crop&w=700&q=85",
-
-  default: "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&q=85"
-};
-
-function getDishPhoto(name) {
-  const dish = String(name).toLowerCase();
-
-  if (dish.includes("sisig")) return FOOD_PHOTOS.sisig;
-  if (dish.includes("beef") || dish.includes("salpicao")) return FOOD_PHOTOS.beef;
-  if (dish.includes("chicken")) return FOOD_PHOTOS.chicken;
-  if (dish.includes("shrimp") || dish.includes("gambas")) return FOOD_PHOTOS.shrimp;
-  if (dish.includes("rice")) return FOOD_PHOTOS.rice;
-
-  if (
-    dish.includes("drink") ||
-    dish.includes("calamansi") ||
-    dish.includes("juice") ||
-    dish.includes("cooler")
-  ) {
-    return FOOD_PHOTOS.drink;
-  }
-
-  return FOOD_PHOTOS.default;
-}
-
-/* =========================================
-   DEFAULT MENU
-========================================= */
-
-const DEFAULT_MENU = [
+const defaultMenu = [
   {
-    id: "D001",
-    name: "Classic Pork Sisig",
-    category: "Pork & Beef",
-    price: 189,
-    description: "Crispy pork sisig with onions and egg.",
-    image: FOOD_PHOTOS.sisig,
+    id: 1,
+    name: "Pork Sisig",
+    category: "Sizzling Meals",
+    price: 149,
+    description: "Classic sizzling pork sisig.",
+    photo: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
     available: true
   },
   {
-    id: "D002",
-    name: "Sizzling Beef Salpicao",
-    category: "Pork & Beef",
-    price: 249,
-    description: "Tender beef cubes with garlic butter sauce.",
-    image: FOOD_PHOTOS.beef,
+    id: 2,
+    name: "Chicken Sisig",
+    category: "Sizzling Meals",
+    price: 139,
+    description: "Juicy chicken sisig with special sauce.",
+    photo: "https://images.unsplash.com/photo-1532550907401-a500c9a57435?w=600",
     available: true
   },
   {
-    id: "D003",
-    name: "Sizzling Pork Steak",
-    category: "Pork & Beef",
-    price: 219,
-    description: "Juicy pork steak with savory sauce.",
-    image: FOOD_PHOTOS.beef,
+    id: 3,
+    name: "Beef Tapa",
+    category: "Sizzling Meals",
+    price: 159,
+    description: "Tender beef tapa served with rice.",
+    photo: "https://images.unsplash.com/photo-1600891964599-f61ba0e24092?w=600",
     available: true
   },
   {
-    id: "D004",
-    name: "Honey Garlic Chicken",
-    category: "Chicken & Seafood",
-    price: 199,
-    description: "Tender chicken glazed with honey garlic sauce.",
-    image: FOOD_PHOTOS.chicken,
+    id: 4,
+    name: "Sizzling Liempo",
+    category: "Sizzling Meals",
+    price: 169,
+    description: "Grilled pork belly served hot.",
+    photo: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600",
     available: true
   },
   {
-    id: "D005",
-    name: "Buttered Gambas",
-    category: "Chicken & Seafood",
-    price: 229,
-    description: "Fresh shrimp cooked in garlic butter.",
-    image: FOOD_PHOTOS.shrimp,
+    id: 5,
+    name: "Sizzling Gambas",
+    category: "Sizzling Meals",
+    price: 179,
+    description: "Shrimp cooked with garlic and spices.",
+    photo: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600",
     available: true
   },
   {
-    id: "D006",
-    name: "Garlic Butter Shrimp",
-    category: "Chicken & Seafood",
-    price: 259,
-    description: "Delicious shrimp with buttery garlic sauce.",
-    image: FOOD_PHOTOS.shrimp,
-    available: true
-  },
-  {
-    id: "D007",
+    id: 6,
     name: "Garlic Rice",
-    category: "Sides & Drinks",
-    price: 45,
-    description: "Freshly cooked rice with toasted garlic.",
-    image: FOOD_PHOTOS.rice,
+    category: "Add-ons",
+    price: 35,
+    description: "Flavorful garlic fried rice.",
+    photo: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600",
     available: true
   },
   {
-    id: "D008",
-    name: "Iced Calamansi Cooler",
-    category: "Sides & Drinks",
-    price: 55,
-    description: "Refreshing cold calamansi drink.",
-    image: FOOD_PHOTOS.drink,
+    id: 7,
+    name: "Iced Tea",
+    category: "Drinks",
+    price: 35,
+    description: "Refreshing house iced tea.",
+    photo: "https://images.unsplash.com/photo-1556679343-c7306c1976bc?w=600",
+    available: true
+  },
+  {
+    id: 8,
+    name: "Extra Egg",
+    category: "Add-ons",
+    price: 20,
+    description: "One freshly cooked egg.",
+    photo: "https://images.unsplash.com/photo-1525351484163-7529414344d8?w=600",
     available: true
   }
 ];
 
-/* =========================================
-   APPLICATION DATA
-========================================= */
+function loadData(key, fallback) {
+  try {
+    const saved = localStorage.getItem(key);
+    return saved ? JSON.parse(saved) : fallback;
+  } catch {
+    return fallback;
+  }
+}
 
-let menu = [];
-let orders = [];
-let customers = [];
+let menu = loadData(KEYS.menu, defaultMenu);
+let orders = loadData(KEYS.orders, []);
+let customers = loadData(KEYS.customers, []);
+let currentUser = loadData(KEYS.currentUser, null);
+
 let cart = [];
-let currentUser = null;
-let adminLoggedIn = false;
-
-const money = amount =>
-  Number(amount || 0).toLocaleString("en-PH", {
-    style: "currency",
-    currency: "PHP"
-  });
+let isAdmin = sessionStorage.getItem("sph_admin") === "true";
 
 function saveData() {
-  localStorage.setItem(STORAGE.menu, JSON.stringify(menu));
-  localStorage.setItem(STORAGE.orders, JSON.stringify(orders));
-  localStorage.setItem(STORAGE.customers, JSON.stringify(customers));
-  localStorage.setItem(STORAGE.cart, JSON.stringify(cart));
-
-  localStorage.setItem(
-    STORAGE.currentUser,
-    JSON.stringify(currentUser)
-  );
-
-  localStorage.setItem(
-    STORAGE.admin,
-    JSON.stringify(adminLoggedIn)
-  );
+  localStorage.setItem(KEYS.menu, JSON.stringify(menu));
+  localStorage.setItem(KEYS.orders, JSON.stringify(orders));
+  localStorage.setItem(KEYS.customers, JSON.stringify(customers));
+  localStorage.setItem(KEYS.currentUser, JSON.stringify(currentUser));
 }
 
-function loadData() {
-  try {
-    menu = JSON.parse(localStorage.getItem(STORAGE.menu)) || structuredClone(DEFAULT_MENU);
-    orders = JSON.parse(localStorage.getItem(STORAGE.orders)) || [];
-    customers = JSON.parse(localStorage.getItem(STORAGE.customers)) || [];
-    cart = JSON.parse(localStorage.getItem(STORAGE.cart)) || [];
-    currentUser = JSON.parse(localStorage.getItem(STORAGE.currentUser)) || null;
-    adminLoggedIn = JSON.parse(localStorage.getItem(STORAGE.admin)) === true;
-  } catch (error) {
-    menu = structuredClone(DEFAULT_MENU);
-    orders = [];
-    customers = [];
-    cart = [];
-    currentUser = null;
-    adminLoggedIn = false;
-  }
-
-  if (!Array.isArray(menu)) menu = structuredClone(DEFAULT_MENU);
-  if (!Array.isArray(orders)) orders = [];
-  if (!Array.isArray(customers)) customers = [];
-  if (!Array.isArray(cart)) cart = [];
-
-  menu = menu.map(dish => ({
-    ...dish,
-    image: getDishPhoto(dish.name),
-    available: dish.available !== false
-  }));
-
-  saveData();
+function money(amount) {
+  return "₱" + Number(amount || 0).toFixed(2);
 }
-
-/* =========================================
-   SECURITY / HTML HELPERS
-========================================= */
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, char => ({
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
@@ -222,63 +124,44 @@ function escapeHTML(value) {
   })[char]);
 }
 
-function showFeedback(message, type = "success") {
+function showMessage(message, type = "success") {
   const banner = $("feedback-banner");
+  if (!banner) {
+    alert(message);
+    return;
+  }
 
   banner.textContent = message;
-  banner.className = "feedback " + type;
-
-  window.scrollTo({
-    top: 0,
-    behavior: "smooth"
-  });
+  banner.className = "feedback-banner " + type;
+  banner.style.display = "block";
 
   setTimeout(() => {
-    banner.classList.add("hidden");
-  }, 4000);
+    banner.style.display = "none";
+  }, 3500);
 }
 
-function generateReference() {
-  const date = new Date();
-  const datePart =
-    date.getFullYear() +
-    String(date.getMonth() + 1).padStart(2, "0") +
-    String(date.getDate()).padStart(2, "0");
-
-  return "SPH-" + datePart + "-" +
-    Math.floor(1000 + Math.random() * 9000);
-}
-
-/* =========================================
-   NAVIGATION
-========================================= */
+// ===============================
+// NAVIGATION
+// ===============================
 
 function showSection(sectionId) {
   document.querySelectorAll(".page-section").forEach(section => {
-    section.classList.remove("active");
+    section.style.display = "none";
   });
+
+  const selected = $(sectionId);
+  if (selected) selected.style.display = "block";
 
   document.querySelectorAll(".nav-btn").forEach(button => {
-    button.classList.remove("active");
+    button.classList.toggle(
+      "active",
+      button.dataset.section === sectionId
+    );
   });
 
-  const section = $(sectionId);
-
-  if (!section) return;
-
-  section.classList.add("active");
-
-  const activeButton = document.querySelector(
-    `.nav-btn[data-section="${sectionId}"]`
-  );
-
-  if (activeButton) {
-    activeButton.classList.add("active");
-  }
-
   if (sectionId === "orders-section") renderCustomerOrders();
-  if (sectionId === "admin-section") updateAdminView();
-  if (sectionId === "account-section") updateCustomerView();
+  if (sectionId === "admin-section") updateAdminScreen();
+  if (sectionId === "account-section") updateAccountScreen();
 }
 
 document.querySelectorAll(".nav-btn").forEach(button => {
@@ -287,230 +170,259 @@ document.querySelectorAll(".nav-btn").forEach(button => {
   });
 });
 
-/* =========================================
-   HERO IMAGE
-========================================= */
-
-$("hero-sizzle-img").src = FOOD_PHOTOS.hero;
-
-/* =========================================
-   MENU DISPLAY
-========================================= */
+// ===============================
+// MENU
+// ===============================
 
 function renderMenu() {
   const grid = $("menu-grid");
+  if (!grid) return;
 
-  const search = $("menu-search").value.toLowerCase().trim();
-  const category = $("category-filter").value;
+  const search = $("menu-search")?.value.toLowerCase() || "";
+  const category = $("category-filter")?.value || "all";
 
-  const filtered = menu.filter(dish => {
-    const matchesSearch =
-      dish.name.toLowerCase().includes(search) ||
-      dish.description.toLowerCase().includes(search);
-
+  const filtered = menu.filter(item => {
+    const matchesSearch = item.name.toLowerCase().includes(search);
     const matchesCategory =
-      category === "all" || dish.category === category;
+      category === "all" || item.category === category;
 
-    return matchesSearch && matchesCategory;
+    return item.available !== false && matchesSearch && matchesCategory;
   });
 
   if (filtered.length === 0) {
-    grid.innerHTML = `
-      <p class="empty-text">No dishes found.</p>
-    `;
+    grid.innerHTML = "<p>No menu items found.</p>";
     return;
   }
 
-  grid.innerHTML = filtered.map(dish => `
-    <article class="dish-card">
-
-      <div class="dish-thumb-wrap">
-        <img
-          class="dish-img"
-          src="${escapeHTML(dish.image || getDishPhoto(dish.name))}"
-          alt="${escapeHTML(dish.name)}"
-          loading="lazy"
-          onerror="this.onerror=null;this.src='${FOOD_PHOTOS.default}'"
-        >
-
-        <span class="dish-price-tag">
-          ${money(dish.price)}
-        </span>
-      </div>
-
-      <div class="dish-body">
-        <span class="dish-cat">
-          ${escapeHTML(dish.category)}
-        </span>
-
-        <h3 class="dish-title">
-          ${escapeHTML(dish.name)}
-        </h3>
-
-        <p class="dish-desc">
-          ${escapeHTML(dish.description)}
-        </p>
-
-        ${dish.available
-          ? `<span class="note-text">Available</span>`
-          : `<span class="note-text">Currently unavailable</span>`
-        }
-      </div>
-
-      <div class="dish-footer">
-        <button
-          class="btn btn-primary btn-full"
-          data-add="${escapeHTML(dish.id)}"
-          ${dish.available ? "" : "disabled"}
-        >
+  grid.innerHTML = filtered.map(item => `
+    <div class="menu-card">
+      <img src="${escapeHTML(item.photo || "")}" alt="${escapeHTML(item.name)}">
+      <div class="menu-card-content">
+        <h3>${escapeHTML(item.name)}</h3>
+        <p>${escapeHTML(item.description)}</p>
+        <strong>${money(item.price)}</strong>
+        <button type="button" onclick="addToCart(${item.id})">
           Add to Cart
         </button>
       </div>
-
-    </article>
+    </div>
   `).join("");
-
-  grid.querySelectorAll("[data-add]").forEach(button => {
-    button.addEventListener("click", () => {
-      addToCart(button.dataset.add);
-    });
-  });
 }
 
-$("menu-search").addEventListener("input", renderMenu);
-$("category-filter").addEventListener("change", renderMenu);
-
-/* =========================================
-   SHOPPING CART
-========================================= */
+$("menu-search")?.addEventListener("input", renderMenu);
+$("category-filter")?.addEventListener("change", renderMenu);
 
 function addToCart(id) {
-  const dish = menu.find(item => item.id === id);
+  const item = menu.find(dish => dish.id === id);
+  if (!item) return;
 
-  if (!dish || !dish.available) return;
-
-  const existing = cart.find(item => item.id === id);
+  const existing = cart.find(dish => dish.id === id);
 
   if (existing) {
-    existing.quantity++;
+    existing.qty++;
   } else {
     cart.push({
-      id: dish.id,
-      name: dish.name,
-      price: dish.price,
-      quantity: 1
+      id: item.id,
+      name: item.name,
+      price: Number(item.price),
+      qty: 1
     });
   }
 
-  saveData();
   renderCart();
+  showMessage(item.name + " added to cart!");
+}
 
-  showFeedback(dish.name + " added to your cart!");
+// ===============================
+// CART
+// ===============================
+
+function renderCart() {
+  const cartItems = $("cart-items");
+  if (!cartItems) return;
+
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.qty, 0
+  );
+  const packaging = count > 0 ? count * 15 : 0;
+  const total = subtotal + packaging;
+
+  if ($("cart-count-badge")) {
+    $("cart-count-badge").textContent = count;
+  }
+
+  if (cart.length === 0) {
+    cartItems.innerHTML = "<p>Your cart is empty.</p>";
+  } else {
+    cartItems.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div>
+          <strong>${escapeHTML(item.name)}</strong>
+          <p>${money(item.price)} each</p>
+        </div>
+
+        <div class="cart-controls">
+          <button type="button" onclick="changeQuantity(${item.id}, -1)">−</button>
+          <span>${item.qty}</span>
+          <button type="button" onclick="changeQuantity(${item.id}, 1)">+</button>
+          <button type="button" onclick="removeFromCart(${item.id})">Remove</button>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  if ($("cart-subtotal")) $("cart-subtotal").textContent = money(subtotal);
+  if ($("cart-packaging")) $("cart-packaging").textContent = money(packaging);
+  if ($("cart-total")) $("cart-total").textContent = money(total);
 }
 
 function changeQuantity(id, amount) {
-  const item = cart.find(product => product.id === id);
-
+  const item = cart.find(dish => dish.id === id);
   if (!item) return;
 
-  item.quantity += amount;
+  item.qty += amount;
 
-  if (item.quantity <= 0) {
-    cart = cart.filter(product => product.id !== id);
+  if (item.qty <= 0) {
+    cart = cart.filter(dish => dish.id !== id);
   }
 
-  saveData();
   renderCart();
 }
 
-function calculateTotals() {
-  const subtotal = cart.reduce(
-    (sum, item) => sum + item.price * item.quantity,
-    0
-  );
-
-  const itemCount = cart.reduce(
-    (sum, item) => sum + item.quantity,
-    0
-  );
-
-  const packaging = itemCount * PACKAGING_FEE;
-
-  return {
-    subtotal,
-    itemCount,
-    packaging,
-    total: subtotal + packaging
-  };
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  renderCart();
 }
 
-function renderCart() {
-  const container = $("cart-items");
-  const totals = calculateTotals();
+// ===============================
+// CHECKOUT
+// ===============================
 
-  $("cart-count-badge").textContent =
-    totals.itemCount + (totals.itemCount === 1 ? " item" : " items");
+$("order-type")?.addEventListener("change", () => {
+  const delivery = $("order-type").value === "Delivery";
 
-  $("cart-subtotal").textContent = money(totals.subtotal);
-  $("cart-packaging").textContent = money(totals.packaging);
-  $("cart-total").textContent = money(totals.total);
+  if ($("address-group")) {
+    $("address-group").style.display = delivery ? "block" : "none";
+  }
+});
+
+function fillCheckoutDetails() {
+  if (!currentUser) return;
+
+  if ($("customer-name")) $("customer-name").value = currentUser.name || "";
+  if ($("customer-phone")) $("customer-phone").value = currentUser.phone || "";
+  if ($("customer-address")) $("customer-address").value = currentUser.address || "";
+}
+
+$("checkout-form")?.addEventListener("submit", event => {
+  event.preventDefault();
 
   if (cart.length === 0) {
-    container.innerHTML = `
-      <p class="empty-text">Your cart is empty.</p>
-    `;
+    showMessage("Please add an item to your cart first.", "error");
     return;
   }
 
-  container.innerHTML = cart.map(item => `
-    <div class="cart-item">
+  const name = $("customer-name").value.trim();
+  const phone = $("customer-phone").value.trim();
+  const type = $("order-type").value;
+  const address = $("customer-address")?.value.trim() || "";
 
-      <div class="cart-item-info">
-        <strong>${escapeHTML(item.name)}</strong>
-        <small>${money(item.price)} each</small>
-      </div>
+  if (!name || !phone) {
+    showMessage("Please complete your name and phone number.", "error");
+    return;
+  }
 
-      <div class="qty-controls">
-        <button class="qty-btn" data-minus="${escapeHTML(item.id)}">−</button>
+  if (!/^09\d{9}$/.test(phone)) {
+    showMessage("Enter a valid 11-digit phone number starting with 09.", "error");
+    return;
+  }
 
-        <strong>${item.quantity}</strong>
+  if (type === "Delivery" && !address) {
+    showMessage("Please enter your delivery address.", "error");
+    return;
+  }
 
-        <button class="qty-btn" data-plus="${escapeHTML(item.id)}">+</button>
-      </div>
+  const count = cart.reduce((sum, item) => sum + item.qty, 0);
+  const subtotal = cart.reduce(
+    (sum, item) => sum + item.price * item.qty, 0
+  );
+  const packaging = count * 15;
 
-    </div>
-  `).join("");
+  const order = {
+    id: "SPH-" + Date.now(),
+    customer: name,
+    email: currentUser?.email || "",
+    phone,
+    type,
+    address: type === "Delivery" ? address : "",
+    items: cart.map(item => ({ ...item })),
+    subtotal,
+    packaging,
+    total: subtotal + packaging,
+    spice: $("spice-level")?.value || "Regular",
+    notes: $("order-notes")?.value.trim() || "",
+    status: "Pending",
+    date: new Date().toLocaleString()
+  };
 
-  container.querySelectorAll("[data-minus]").forEach(button => {
-    button.addEventListener("click", () => {
-      changeQuantity(button.dataset.minus, -1);
-    });
-  });
+  orders.unshift(order);
+  saveData();
 
-  container.querySelectorAll("[data-plus]").forEach(button => {
-    button.addEventListener("click", () => {
-      changeQuantity(button.dataset.plus, 1);
-    });
-  });
-}
+  cart = [];
+  renderCart();
+  renderCustomerOrders();
+  renderAdminOrders();
+  updateAdminStats();
 
-/* =========================================
-   ORDER TYPE
-========================================= */
+  if ($("confirmation-box")) {
+    $("confirmation-box").innerHTML = `
+      <h3>Order placed successfully!</h3>
+      <p>Your order number is <strong>${escapeHTML(order.id)}</strong></p>
+      <p>Status: Pending</p>
+      <p>Total: ${money(order.total)}</p>
+    `;
+    $("confirmation-box").style.display = "block";
+  }
 
-$("order-type").addEventListener("change", () => {
-  const isDelivery = $("order-type").value === "Delivery";
+  $("checkout-form").reset();
+  if ($("address-group")) $("address-group").style.display = "none";
 
-  $("address-group").classList.toggle("hidden", !isDelivery);
-
-  $("customer-address").required = isDelivery;
+  showMessage("Your order has been placed successfully!");
 });
 
-/* =========================================
-   CUSTOMER REGISTRATION
-========================================= */
+// ===============================
+// CUSTOMER ACCOUNT
+// ===============================
 
-$("customer-register-form").addEventListener("submit", event => {
+function updateAccountScreen() {
+  if (currentUser) {
+    if ($("customer-logged-in-card")) {
+      $("customer-logged-in-card").style.display = "block";
+    }
+
+    if ($("customer-auth-wrapper")) {
+      $("customer-auth-wrapper").style.display = "none";
+    }
+
+    if ($("logged-in-summary")) {
+      $("logged-in-summary").innerHTML = `
+        <h3>Welcome, ${escapeHTML(currentUser.name)}!</h3>
+        <p>${escapeHTML(currentUser.email)}</p>
+      `;
+    }
+  } else {
+    if ($("customer-logged-in-card")) {
+      $("customer-logged-in-card").style.display = "none";
+    }
+
+    if ($("customer-auth-wrapper")) {
+      $("customer-auth-wrapper").style.display = "block";
+    }
+  }
+}
+
+$("customer-register-form")?.addEventListener("submit", event => {
   event.preventDefault();
 
   const name = $("reg-name").value.trim();
@@ -519,33 +431,35 @@ $("customer-register-form").addEventListener("submit", event => {
   const address = $("reg-address").value.trim();
   const password = $("reg-password").value;
 
-  if (!name || !email || !phone || !address || !password) {
-    showFeedback("Please complete all registration fields.", "error");
+  if (!name || !email || !phone || !password) {
+    showMessage("Please complete all required fields.", "error");
     return;
   }
 
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    showFeedback("Please enter a valid email address.", "error");
+    showMessage("Please enter a valid email address.", "error");
     return;
   }
 
   if (!/^09\d{9}$/.test(phone)) {
-    showFeedback("Enter a valid 11-digit mobile number.", "error");
+    showMessage("Enter a valid 11-digit phone number starting with 09.", "error");
     return;
   }
 
   if (password.length < 6) {
-    showFeedback("Password must contain at least 6 characters.", "error");
+    showMessage("Password must contain at least 6 characters.", "error");
     return;
   }
 
-  if (customers.some(customer => customer.email === email)) {
-    showFeedback("This email is already registered.", "error");
+  const existing = customers.find(user => user.email === email);
+
+  if (existing) {
+    showMessage("This email is already registered. Please log in.", "error");
     return;
   }
 
-  const customer = {
-    id: "CUS-" + Date.now(),
+  const newCustomer = {
+    id: Date.now(),
     name,
     email,
     phone,
@@ -553,229 +467,93 @@ $("customer-register-form").addEventListener("submit", event => {
     password
   };
 
-  customers.push(customer);
-
-  currentUser = customer;
+  customers.push(newCustomer);
+  currentUser = { ...newCustomer };
 
   saveData();
-  updateCustomerView();
+  updateAccountScreen();
   fillCheckoutDetails();
 
   $("customer-register-form").reset();
 
-  showFeedback("Account created successfully!");
+  showMessage("Account created successfully! You are now logged in.");
 });
 
-/* =========================================
-   CUSTOMER LOGIN
-========================================= */
-
-$("customer-login-form").addEventListener("submit", event => {
+$("customer-login-form")?.addEventListener("submit", event => {
   event.preventDefault();
 
   const email = $("login-email").value.trim().toLowerCase();
   const password = $("login-password").value;
+
+  if (!email || !password) {
+    showMessage("Please enter your email and password.", "error");
+    return;
+  }
 
   const customer = customers.find(user =>
     user.email === email && user.password === password
   );
 
   if (!customer) {
-    showFeedback("Incorrect email or password.", "error");
+    showMessage("Incorrect email or password.", "error");
     return;
   }
 
-  currentUser = customer;
+  currentUser = { ...customer };
 
   saveData();
-  updateCustomerView();
+  updateAccountScreen();
   fillCheckoutDetails();
+  renderCustomerOrders();
 
   $("customer-login-form").reset();
 
-  showFeedback("Welcome back, " + customer.name + "!");
+  showMessage("Login successful! Welcome back.");
 });
 
-function fillCheckoutDetails() {
-  if (!currentUser) return;
+$("customer-logout-btn")?.addEventListener("click", () => {
+  if (!confirm("Are you sure you want to log out?")) return;
 
-  $("customer-name").value = currentUser.name || "";
-  $("customer-phone").value = currentUser.phone || "";
-  $("customer-address").value = currentUser.address || "";
-}
-
-function updateCustomerView() {
-  const loggedIn = Boolean(currentUser);
-
-  $("customer-logged-in-card").classList.toggle("hidden", !loggedIn);
-  $("customer-auth-wrapper").classList.toggle("hidden", loggedIn);
-
-  if (loggedIn) {
-    $("logged-in-summary").innerHTML = `
-      <strong>Name:</strong> ${escapeHTML(currentUser.name)}<br>
-      <strong>Email:</strong> ${escapeHTML(currentUser.email)}<br>
-      <strong>Mobile:</strong> ${escapeHTML(currentUser.phone)}<br>
-      <strong>Address:</strong> ${escapeHTML(currentUser.address)}
-    `;
-
-    fillCheckoutDetails();
-  }
-}
-
-/* =========================================
-   CUSTOMER LOGOUT
-========================================= */
-
-$("customer-logout-btn").addEventListener("click", () => {
   currentUser = null;
-
   saveData();
-  updateCustomerView();
 
-  showFeedback("You have successfully logged out.");
+  updateAccountScreen();
+  renderCustomerOrders();
+
+  showMessage("You have logged out.");
 });
 
-$("go-order-btn").addEventListener("click", () => {
+$("go-order-btn")?.addEventListener("click", () => {
   showSection("menu-section");
 });
 
-/* =========================================
-   CHECKOUT
-========================================= */
-
-$("checkout-form").addEventListener("submit", event => {
-  event.preventDefault();
-
-  if (cart.length === 0) {
-    showFeedback("Please add dishes to your cart first.", "error");
-    return;
-  }
-
-  const name = $("customer-name").value.trim();
-  const phone = $("customer-phone").value.trim();
-  const orderType = $("order-type").value;
-  const address = $("customer-address").value.trim();
-  const spice = $("spice-level").value;
-  const notes = $("order-notes").value.trim();
-
-  if (!name || !phone) {
-    showFeedback("Please enter your name and mobile number.", "error");
-    return;
-  }
-
-  if (!/^09\d{9}$/.test(phone)) {
-    showFeedback("Please enter a valid 11-digit mobile number.", "error");
-    return;
-  }
-
-  if (orderType === "Delivery" && !address) {
-    showFeedback("Please enter your delivery address.", "error");
-    return;
-  }
-
-  const unavailable = cart.some(item => {
-    const dish = menu.find(product => product.id === item.id);
-    return !dish || !dish.available;
-  });
-
-  if (unavailable) {
-    showFeedback("One of your selected dishes is unavailable. Please update your cart.", "error");
-    return;
-  }
-
-  const totals = calculateTotals();
-
-  const order = {
-    id: generateReference(),
-    customerId: currentUser ? currentUser.id : null,
-    customerName: name,
-    customerPhone: phone,
-    customerEmail: currentUser ? currentUser.email : "",
-    orderType,
-    address: orderType === "Delivery" ? address : "Store Pickup",
-    spiceLevel: spice,
-    notes,
-    items: cart.map(item => ({
-      ...item
-    })),
-    subtotal: totals.subtotal,
-    packaging: totals.packaging,
-    total: totals.total,
-    status: "Pending",
-    date: new Date().toLocaleString("en-PH")
-  };
-
-  orders.unshift(order);
-
-  cart = [];
-
-  saveData();
-  renderCart();
-  renderCustomerOrders();
-  renderAdminOrders();
-  renderAdminStats();
-
-  $("checkout-form").reset();
-
-  $("address-group").classList.remove("hidden");
-  $("customer-address").required = true;
-
-  if (currentUser) fillCheckoutDetails();
-
-  const confirmation = $("confirmation-box");
-
-  confirmation.classList.remove("hidden");
-
-  confirmation.innerHTML = `
-    <h2>Order Successfully Placed!</h2>
-
-    <p>Thank you for ordering at Sizzling Plate Hub.</p>
-
-    <h3>Order Reference:</h3>
-    <h2>${escapeHTML(order.id)}</h2>
-
-    <p><strong>Customer:</strong> ${escapeHTML(order.customerName)}</p>
-    <p><strong>Order Type:</strong> ${escapeHTML(order.orderType)}</p>
-    <p><strong>Total:</strong> ${money(order.total)}</p>
-    <p><strong>Status:</strong> Pending</p>
-
-    <p class="note-text">
-      Save your reference number to track your order.
-    </p>
-
-    <button type="button" class="btn btn-primary" id="track-new-order">
-      Track My Order
-    </button>
-  `;
-
-  $("track-new-order").addEventListener("click", () => {
-    showSection("orders-section");
-    $("customer-order-search").value = order.id;
-    renderCustomerOrders();
-  });
-
-  showFeedback("Your order has been submitted successfully!");
-});
-
-/* =========================================
-   CUSTOMER ORDER TRACKER
-========================================= */
+// ===============================
+// CUSTOMER ORDERS
+// ===============================
 
 function renderCustomerOrders() {
   const tbody = $("customer-orders-tbody");
+  if (!tbody) return;
 
-  const search = $("customer-order-search").value.toLowerCase().trim();
+  if (!currentUser) {
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6">Please log in to view your orders.</td>
+      </tr>
+    `;
+    return;
+  }
 
-  const filtered = orders.filter(order => {
-    const text = (
-      order.id + " " +
-      order.customerName
-    ).toLowerCase();
+  const search = $("customer-order-search")?.value.toLowerCase() || "";
 
-    return text.includes(search);
-  });
+  const myOrders = orders.filter(order =>
+    order.email === currentUser.email
+  ).filter(order =>
+    order.id.toLowerCase().includes(search) ||
+    order.status.toLowerCase().includes(search)
+  );
 
-  if (filtered.length === 0) {
+  if (myOrders.length === 0) {
     tbody.innerHTML = `
       <tr>
         <td colspan="6">No orders found.</td>
@@ -784,189 +562,151 @@ function renderCustomerOrders() {
     return;
   }
 
-  tbody.innerHTML = filtered.map(order => `
+  tbody.innerHTML = myOrders.map(order => `
     <tr>
-      <td>
-        <strong>${escapeHTML(order.id)}</strong>
-        <br><small>${escapeHTML(order.date)}</small>
-      </td>
-
-      <td>${escapeHTML(order.customerName)}</td>
-
-      <td>
-        ${order.items.map(item =>
-          `${escapeHTML(item.name)} × ${item.quantity}`
-        ).join("<br>")}
-      </td>
-
+      <td>${escapeHTML(order.id)}</td>
+      <td>${escapeHTML(order.date)}</td>
       <td>${money(order.total)}</td>
-
+      <td>${escapeHTML(order.status)}</td>
+      <td>${escapeHTML(order.type)}</td>
       <td>
-        <span class="status-badge status-${escapeHTML(order.status)}">
-          ${escapeHTML(order.status)}
-        </span>
-      </td>
-
-      <td>
-        <button class="btn btn-secondary btn-sm"
-          data-view-order="${escapeHTML(order.id)}">
-          View
-        </button>
+        ${order.status === "Pending"
+          ? `<button type="button" onclick="cancelCustomerOrder('${order.id}')">Cancel</button>`
+          : "—"}
       </td>
     </tr>
   `).join("");
-
-  tbody.querySelectorAll("[data-view-order]").forEach(button => {
-    button.addEventListener("click", () => {
-      const order = orders.find(item => item.id === button.dataset.viewOrder);
-
-      if (order) {
-        alert(
-          "ORDER DETAILS\n\n" +
-          "Reference: " + order.id + "\n" +
-          "Customer: " + order.customerName + "\n" +
-          "Phone: " + order.customerPhone + "\n" +
-          "Order Type: " + order.orderType + "\n" +
-          "Address: " + order.address + "\n" +
-          "Spice Level: " + order.spiceLevel + "\n" +
-          "Notes: " + order.notes + "\n" +
-          "Total: " + money(order.total) + "\n" +
-          "Status: " + order.status
-        );
-      }
-    });
-  });
 }
 
-$("customer-order-search").addEventListener("input", renderCustomerOrders);
+$("customer-order-search")?.addEventListener("input", renderCustomerOrders);
 
-/* =========================================
-   ADMIN LOGIN
-========================================= */
+function cancelCustomerOrder(id) {
+  const order = orders.find(item => item.id === id);
 
-$("admin-login-form").addEventListener("submit", event => {
+  if (!order || order.status !== "Pending") {
+    showMessage("This order can no longer be cancelled.", "error");
+    return;
+  }
+
+  if (!confirm("Do you want to cancel this order?")) return;
+
+  order.status = "Cancelled";
+
+  saveData();
+  renderCustomerOrders();
+  renderAdminOrders();
+  updateAdminStats();
+
+  showMessage("Order cancelled successfully.");
+}
+
+// ===============================
+// ADMIN LOGIN
+// ===============================
+
+$("admin-login-form")?.addEventListener("submit", event => {
   event.preventDefault();
 
   const username = $("admin-username").value.trim();
   const password = $("admin-password").value;
 
-  if (
-    username === ADMIN_USERNAME &&
-    password === ADMIN_PASSWORD
-  ) {
-    adminLoggedIn = true;
+  if (username === "admin" && password === "sizzling123") {
+    isAdmin = true;
+    sessionStorage.setItem("sph_admin", "true");
 
-    saveData();
-    updateAdminView();
-
-    $("admin-login-form").reset();
-
-    showFeedback("Admin login successful!");
+    updateAdminScreen();
+    showMessage("Admin login successful!");
   } else {
-    showFeedback("Incorrect admin username or password.", "error");
+    showMessage("Incorrect admin username or password.", "error");
   }
+
+  $("admin-login-form").reset();
 });
 
-function updateAdminView() {
-  $("admin-login-card").classList.toggle("hidden", adminLoggedIn);
-  $("admin-dashboard").classList.toggle("hidden", !adminLoggedIn);
+$("admin-logout-btn")?.addEventListener("click", () => {
+  if (!confirm("Are you sure you want to log out?")) return;
 
-  if (adminLoggedIn) {
-    renderAdminStats();
+  isAdmin = false;
+  sessionStorage.removeItem("sph_admin");
+
+  updateAdminScreen();
+  showMessage("Admin logged out.");
+});
+
+function updateAdminScreen() {
+  if ($("admin-login-card")) {
+    $("admin-login-card").style.display = isAdmin ? "none" : "block";
+  }
+
+  if ($("admin-dashboard")) {
+    $("admin-dashboard").style.display = isAdmin ? "block" : "none";
+  }
+
+  if (isAdmin) {
     renderAdminOrders();
     renderAdminMenu();
+    updateAdminStats();
   }
 }
 
-/* =========================================
-   ADMIN LOGOUT
-========================================= */
+// ===============================
+// ADMIN DASHBOARD
+// ===============================
 
-$("admin-logout-btn").addEventListener("click", () => {
-  adminLoggedIn = false;
+function updateAdminStats() {
+  const stats = $("admin-stats");
+  if (!stats) return;
 
-  saveData();
-  updateAdminView();
-
-  showFeedback("Admin successfully logged out.");
-});
-
-/* =========================================
-   ADMIN STATISTICS
-========================================= */
-
-function renderAdminStats() {
   const total = orders.length;
-
   const pending = orders.filter(o => o.status === "Pending").length;
-  const preparing = orders.filter(o => o.status === "Preparing").length;
   const completed = orders.filter(o => o.status === "Completed").length;
-  const cancelled = orders.filter(o => o.status === "Cancelled").length;
-
-  const revenue = orders
+  const sales = orders
     .filter(o => o.status === "Completed")
-    .reduce((sum, o) => sum + Number(o.total), 0);
+    .reduce((sum, o) => sum + o.total, 0);
 
-  $("admin-stats").innerHTML = `
+  stats.innerHTML = `
     <div class="stat-card">
-      <span>Total Orders</span>
-      <strong>${total}</strong>
+      <h3>${total}</h3>
+      <p>Total Orders</p>
     </div>
-
     <div class="stat-card">
-      <span>Pending Orders</span>
-      <strong>${pending}</strong>
+      <h3>${pending}</h3>
+      <p>Pending Orders</p>
     </div>
-
     <div class="stat-card">
-      <span>Preparing Orders</span>
-      <strong>${preparing}</strong>
+      <h3>${completed}</h3>
+      <p>Completed Orders</p>
     </div>
-
     <div class="stat-card">
-      <span>Completed Orders</span>
-      <strong>${completed}</strong>
-    </div>
-
-    <div class="stat-card">
-      <span>Cancelled Orders</span>
-      <strong>${cancelled}</strong>
-    </div>
-
-    <div class="stat-card">
-      <span>Total Sales</span>
-      <strong>${money(revenue)}</strong>
+      <h3>${money(sales)}</h3>
+      <p>Total Sales</p>
     </div>
   `;
 }
 
-/* =========================================
-   ADMIN ORDER MANAGEMENT
-========================================= */
-
 function renderAdminOrders() {
   const tbody = $("admin-orders-tbody");
-
   if (!tbody) return;
 
-  const search = $("admin-order-search").value.toLowerCase().trim();
-  const status = $("admin-status-filter").value;
+  const search = $("admin-order-search")?.value.toLowerCase() || "";
+  const status = $("admin-status-filter")?.value || "all";
 
   const filtered = orders.filter(order => {
-    const text = (
-      order.id + " " +
-      order.customerName + " " +
-      order.status
-    ).toLowerCase();
+    const matchesSearch =
+      order.id.toLowerCase().includes(search) ||
+      order.customer.toLowerCase().includes(search) ||
+      order.phone.includes(search);
 
-    return text.includes(search) &&
-      (status === "all" || order.status === status);
+    const matchesStatus =
+      status === "all" || order.status === status;
+
+    return matchesSearch && matchesStatus;
   });
 
   if (filtered.length === 0) {
     tbody.innerHTML = `
       <tr>
-        <td colspan="6">No orders available.</td>
+        <td colspan="7">No orders found.</td>
       </tr>
     `;
     return;
@@ -974,204 +714,142 @@ function renderAdminOrders() {
 
   tbody.innerHTML = filtered.map(order => `
     <tr>
-
-      <td>
-        <strong>${escapeHTML(order.id)}</strong>
-        <br><small>${escapeHTML(order.date)}</small>
-      </td>
-
-      <td>
-        ${escapeHTML(order.customerName)}
-        <br>
-        <small>${escapeHTML(order.orderType)}</small>
-        <br>
-        <small>${escapeHTML(order.customerPhone)}</small>
-      </td>
-
-      <td>
-        ${order.items.map(item =>
-          `${escapeHTML(item.name)} × ${item.quantity}`
-        ).join("<br>")}
-
-        <br><small>Spice: ${escapeHTML(order.spiceLevel)}</small>
-        <br><small>Notes: ${escapeHTML(order.notes || "None")}</small>
-      </td>
-
+      <td>${escapeHTML(order.id)}</td>
+      <td>${escapeHTML(order.customer)}</td>
       <td>${money(order.total)}</td>
-
+      <td>${escapeHTML(order.status)}</td>
+      <td>${escapeHTML(order.date)}</td>
       <td>
-        <span class="status-badge status-${escapeHTML(order.status)}">
-          ${escapeHTML(order.status)}
-        </span>
-      </td>
-
-      <td>
-        <select data-status-id="${escapeHTML(order.id)}">
+        <select onchange="changeOrderStatus('${order.id}', this.value)">
           <option value="Pending" ${order.status === "Pending" ? "selected" : ""}>Pending</option>
           <option value="Preparing" ${order.status === "Preparing" ? "selected" : ""}>Preparing</option>
           <option value="Completed" ${order.status === "Completed" ? "selected" : ""}>Completed</option>
           <option value="Cancelled" ${order.status === "Cancelled" ? "selected" : ""}>Cancelled</option>
         </select>
       </td>
-
+      <td>
+        <button type="button" onclick="deleteOrder('${order.id}')">Delete</button>
+      </td>
     </tr>
   `).join("");
-
-  tbody.querySelectorAll("[data-status-id]").forEach(select => {
-    select.addEventListener("change", () => {
-      updateOrderStatus(select.dataset.statusId, select.value);
-    });
-  });
 }
 
-function updateOrderStatus(id, status) {
-  if (!adminLoggedIn) return;
+$("admin-order-search")?.addEventListener("input", renderAdminOrders);
+$("admin-status-filter")?.addEventListener("change", renderAdminOrders);
 
+function changeOrderStatus(id, newStatus) {
   const order = orders.find(item => item.id === id);
-
   if (!order) return;
 
-  order.status = status;
+  order.status = newStatus;
 
   saveData();
-
   renderAdminOrders();
-  renderAdminStats();
   renderCustomerOrders();
+  updateAdminStats();
 
-  showFeedback("Order status updated to " + status + ".");
+  showMessage("Order status updated.");
 }
 
-$("admin-order-search").addEventListener("input", renderAdminOrders);
-$("admin-status-filter").addEventListener("change", renderAdminOrders);
+function deleteOrder(id) {
+  if (!confirm("Are you sure you want to delete this order?")) return;
 
-/* =========================================
-   ADMIN MENU MANAGEMENT
-========================================= */
+  orders = orders.filter(order => order.id !== id);
 
-$("add-menu-form").addEventListener("submit", event => {
+  saveData();
+  renderAdminOrders();
+  renderCustomerOrders();
+  updateAdminStats();
+
+  showMessage("Order deleted successfully.");
+}
+
+// ===============================
+// ADMIN MENU MANAGEMENT
+// ===============================
+
+function renderAdminMenu() {
+  const list = $("admin-menu-list");
+  if (!list) return;
+
+  if (menu.length === 0) {
+    list.innerHTML = "<p>No menu items available.</p>";
+    return;
+  }
+
+  list.innerHTML = menu.map(item => `
+    <div class="admin-menu-item">
+      <span>
+        <strong>${escapeHTML(item.name)}</strong>
+        - ${money(item.price)}
+      </span>
+      <button type="button" onclick="deleteMenuItem(${item.id})">
+        Delete
+      </button>
+    </div>
+  `).join("");
+}
+
+$("add-menu-form")?.addEventListener("submit", event => {
   event.preventDefault();
 
-  if (!adminLoggedIn) return;
+  if (!isAdmin) return;
 
   const name = $("new-dish-name").value.trim();
   const category = $("new-dish-category").value;
   const price = Number($("new-dish-price").value);
   const description = $("new-dish-desc").value.trim();
 
-  if (!name || !description || !Number.isFinite(price) || price <= 0) {
-    showFeedback("Please enter valid dish information.", "error");
+  if (!name || !category || !price || price <= 0) {
+    showMessage("Please enter valid menu details.", "error");
     return;
   }
 
-  const dish = {
-    id: "D" + Date.now(),
+  menu.push({
+    id: Date.now(),
     name,
     category,
     price,
     description,
-    image: getDishPhoto(name),
+    photo: "",
     available: true
-  };
-
-  menu.push(dish);
+  });
 
   saveData();
+
+  $("add-menu-form").reset();
 
   renderMenu();
   renderAdminMenu();
 
-  $("add-menu-form").reset();
-
-  showFeedback("New dish added successfully!");
+  showMessage("New menu item added successfully.");
 });
 
-function renderAdminMenu() {
-  const container = $("admin-menu-list");
+function deleteMenuItem(id) {
+  if (!isAdmin) return;
 
-  if (!container) return;
+  if (!confirm("Delete this menu item?")) return;
 
-  if (menu.length === 0) {
-    container.innerHTML = "<p>No menu items available.</p>";
-    return;
-  }
+  menu = menu.filter(item => item.id !== id);
 
-  container.innerHTML = menu.map(dish => `
-    <div class="admin-menu-item">
+  saveData();
+  renderMenu();
+  renderAdminMenu();
 
-      <div>
-        <strong>${escapeHTML(dish.name)}</strong>
-        <br>
-        <small>${money(dish.price)}</small>
-        <br>
-        <small>${dish.available ? "Available" : "Unavailable"}</small>
-      </div>
-
-      <div class="controls-row">
-        <button
-          class="btn btn-secondary btn-sm"
-          data-toggle-dish="${escapeHTML(dish.id)}">
-          ${dish.available ? "Disable" : "Enable"}
-        </button>
-
-        <button
-          class="btn btn-danger-outline btn-sm"
-          data-delete-dish="${escapeHTML(dish.id)}">
-          Delete
-        </button>
-      </div>
-
-    </div>
-  `).join("");
-
-  container.querySelectorAll("[data-toggle-dish]").forEach(button => {
-    button.addEventListener("click", () => {
-      const dish = menu.find(item => item.id === button.dataset.toggleDish);
-
-      if (!dish) return;
-
-      dish.available = !dish.available;
-
-      saveData();
-      renderAdminMenu();
-      renderMenu();
-
-      showFeedback("Menu availability updated.");
-    });
-  });
-
-  container.querySelectorAll("[data-delete-dish]").forEach(button => {
-    button.addEventListener("click", () => {
-      const id = button.dataset.deleteDish;
-
-      if (!confirm("Are you sure you want to delete this dish?")) return;
-
-      menu = menu.filter(item => item.id !== id);
-      cart = cart.filter(item => item.id !== id);
-
-      saveData();
-
-      renderAdminMenu();
-      renderMenu();
-      renderCart();
-
-      showFeedback("Dish deleted successfully.");
-    });
-  });
+  showMessage("Menu item deleted.");
 }
 
-/* =========================================
-   EXPORT JSON
-========================================= */
+// ===============================
+// EXPORT DATA
+// ===============================
 
-$("export-json-btn").addEventListener("click", () => {
-  if (!adminLoggedIn) return;
+$("export-json-btn")?.addEventListener("click", () => {
+  if (!isAdmin) return;
 
   const data = {
     menu,
     orders,
-    customers,
-    exportedAt: new Date().toISOString()
+    customers
   };
 
   const blob = new Blob(
@@ -1184,23 +862,21 @@ $("export-json-btn").addEventListener("click", () => {
 
   link.href = url;
   link.download = "sizzling-plate-hub-backup.json";
-
   link.click();
 
   URL.revokeObjectURL(url);
 
-  showFeedback("JSON backup exported successfully.");
+  showMessage("Backup exported successfully.");
 });
 
-/* =========================================
-   IMPORT JSON
-========================================= */
+// ===============================
+// IMPORT DATA
+// ===============================
 
-$("import-json-input").addEventListener("change", event => {
-  if (!adminLoggedIn) return;
+$("import-json-input")?.addEventListener("change", event => {
+  if (!isAdmin) return;
 
   const file = event.target.files[0];
-
   if (!file) return;
 
   const reader = new FileReader();
@@ -1214,38 +890,29 @@ $("import-json-input").addEventListener("change", event => {
         !Array.isArray(data.orders) ||
         !Array.isArray(data.customers)
       ) {
-        throw new Error("Invalid backup structure.");
+        throw new Error("Invalid backup file.");
       }
 
-      if (!confirm("Import this backup? Existing data will be replaced.")) {
+      if (!confirm("Import this backup? Current saved data will be replaced.")) {
         event.target.value = "";
         return;
       }
 
-      menu = data.menu.map(dish => ({
-        ...dish,
-        image: getDishPhoto(dish.name),
-        available: dish.available !== false
-      }));
-
+      menu = data.menu;
       orders = data.orders;
       customers = data.customers;
-
-      cart = [];
 
       saveData();
 
       renderMenu();
-      renderCart();
       renderAdminMenu();
       renderAdminOrders();
-      renderAdminStats();
       renderCustomerOrders();
+      updateAdminStats();
 
-      showFeedback("Backup imported successfully!");
-
-    } catch (error) {
-      showFeedback("Invalid JSON backup file.", "error");
+      showMessage("Backup imported successfully.");
+    } catch {
+      showMessage("Invalid JSON backup file.", "error");
     }
 
     event.target.value = "";
@@ -1254,24 +921,22 @@ $("import-json-input").addEventListener("change", event => {
   reader.readAsText(file);
 });
 
-/* =========================================
-   RESET DEMO DATA
-========================================= */
+// ===============================
+// RESET DEMO DATA
+// ===============================
 
-$("reset-demo-btn").addEventListener("click", () => {
-  if (!adminLoggedIn) return;
+$("reset-demo-btn")?.addEventListener("click", () => {
+  if (!isAdmin) return;
 
-  const confirmed = confirm(
-    "Are you sure? This will delete all saved orders, customers, and menu changes."
-  );
+  if (!confirm("Reset all menu items, orders, and customer accounts?")) {
+    return;
+  }
 
-  if (!confirmed) return;
-
-  menu = structuredClone(DEFAULT_MENU);
+  menu = [...defaultMenu];
   orders = [];
   customers = [];
-  cart = [];
   currentUser = null;
+  cart = [];
 
   saveData();
 
@@ -1279,36 +944,30 @@ $("reset-demo-btn").addEventListener("click", () => {
   renderCart();
   renderAdminMenu();
   renderAdminOrders();
-  renderAdminStats();
   renderCustomerOrders();
-  updateCustomerView();
+  updateAdminStats();
+  updateAccountScreen();
 
-  showFeedback("Demo data has been reset.");
+  showMessage("Demo data has been reset.");
 });
 
-/* =========================================
-   INITIALIZE APPLICATION
-========================================= */
+// ===============================
+// INITIAL LOAD
+// ===============================
 
-function initializeApp() {
-  loadData();
-
-  $("hero-sizzle-img").src = FOOD_PHOTOS.hero;
-
+document.addEventListener("DOMContentLoaded", () => {
   renderMenu();
   renderCart();
-  renderCustomerOrders();
+  updateAccountScreen();
+  updateAdminScreen();
+  fillCheckoutDetails();
 
-  updateCustomerView();
-  updateAdminView();
+  if ($("address-group")) {
+    $("address-group").style.display =
+      $("order-type")?.value === "Delivery" ? "block" : "none";
+  }
 
-  $("address-group").classList.toggle(
-    "hidden",
-    $("order-type").value !== "Delivery"
-  );
-
-  $("customer-address").required =
-    $("order-type").value === "Delivery";
-}
-
-initializeApp();
+  if ($("confirmation-box")) {
+    $("confirmation-box").style.display = "none";
+  }
+});
