@@ -112,18 +112,18 @@
             <input type="text" id="customer-name" required>
           </div>
 
-<div class="form-group">
-                    <label for="contact">Contact Number *</label>
-                    <input
-                        id="contact"
-                        type="text"
-                        pattern="\d{11}"
-                        maxlength="11"
-                        inputmode="numeric"
-                        oninput="this.value = this.value.replace(/[^0-9]/g, '');"
-                        placeholder="09123456789"
-                        required>
-                </div>
+          <div class="form-group">
+            <label for="customer-phone">Contact Number *</label>
+            <input
+              id="customer-phone"
+              type="text"
+              pattern="\d{11}"
+              maxlength="11"
+              inputmode="numeric"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+              placeholder="09123456789"
+              required>
+          </div>
 
           <div class="form-group">
             <label for="order-type">Order Type *</label>
@@ -228,19 +228,35 @@
             <label>Full Name *</label>
             <input type="text" id="reg-name" required>
           </div>
+
           <div class="form-group">
             <label>Email Address *</label>
             <input type="email" id="reg-email" required>
           </div>
-        mobi
+
+          <div class="form-group">
+            <label>Contact Number *</label>
+            <input
+              type="text"
+              id="reg-phone"
+              pattern="09\d{9}"
+              maxlength="11"
+              inputmode="numeric"
+              oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+              placeholder="09123456789"
+              required>
+          </div>
+
           <div class="form-group">
             <label>Default Delivery Address *</label>
             <textarea id="reg-address" required></textarea>
           </div>
+
           <div class="form-group">
             <label>Password (minimum 6 characters) *</label>
             <input type="password" id="reg-password" required>
           </div>
+
           <button class="btn btn-primary btn-full">Create Account</button>
         </form>
       </div>
