@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -109,14 +108,22 @@
           <h4>Customer & Delivery Details</h4>
 
           <div class="form-group">
-            <label for="customer-name">Full Name *</label>
+            <label for="customer-name">Full Name </label>
             <input type="text" id="customer-name" required>
           </div>
 
-          <div class="form-group">
-            <label for="customer-phone">Mobile Number *</label>
-            <input type="tel" id="customer-phone" placeholder="09XXXXXXXXX" required>
-          </div>
+        <div class="form-group">
+                    <label for="contact">Contact Number </label>
+                    <input
+                        id="contact"
+                        type="text"
+                        pattern="\d{11}"
+                        maxlength="11"
+                        inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                        placeholder="09123456789"
+                        required>
+                </div>
 
           <div class="form-group">
             <label for="order-type">Order Type *</label>
@@ -127,7 +134,7 @@
           </div>
 
           <div class="form-group" id="address-group">
-            <label for="customer-address">Delivery Address *</label>
+            <label for="customer-address">Delivery Address </label>
             <textarea id="customer-address" rows="2"></textarea>
           </div>
 
