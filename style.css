@@ -643,3 +643,79 @@ th {
     flex-basis: 100%;
   }
 }
+/* =========================
+   FIX FOOD IMAGE SIZES
+========================= */
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 22px;
+  align-items: stretch;
+}
+
+.menu-card {
+  overflow: hidden;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.menu-card-content {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-card-content button {
+  margin-top: auto;
+}
+
+/* HERO IMAGE */
+
+#hero-sizzle-img {
+  width: 100%;
+  max-width: 480px;
+  height: 300px;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 16px;
+  display: block;
+}
+
+/* RESPONSIVE IMAGE SIZES */
+
+@media (max-width: 768px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+
+  .menu-card img {
+    height: 150px;
+  }
+
+  #hero-sizzle-img {
+    max-width: 100%;
+    height: 230px;
+  }
+}
+
+@media (max-width: 480px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-card img {
+    height: 200px;
+  }
+}
