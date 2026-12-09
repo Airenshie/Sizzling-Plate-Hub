@@ -1,0 +1,413 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#120d0a">
+  <title>Sizzling Plate Hub | Online Ordering</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="brand">
+      <img class="brand-badge"
+        src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=150&q=85"
+        alt="Grilled food">
+      <div>
+        <h1>Sizzling Plate Hub</h1>
+        <p class="tagline">Hot off the cast-iron plate • Fast online ordering</p>
+      </div>
+    </div>
+
+    <nav class="main-nav">
+      <button class="nav-btn active" data-section="menu-section">Menu & Order</button>
+      <button class="nav-btn" data-section="orders-section">My Orders</button>
+      <button class="nav-btn" data-section="account-section">Login / Account</button>
+      <button class="nav-btn" data-section="admin-section">Admin Panel</button>
+      <button class="nav-btn" data-section="about-section">About & Help</button>
+    </nav>
+  </div>
+</header>
+
+<main class="container main-content">
+
+  <div id="feedback-banner" class="feedback hidden"></div>
+
+  <!-- MENU SECTION -->
+  <section id="menu-section" class="page-section active">
+
+    <div class="hero-banner">
+      <div class="hero-copy">
+        <span class="hero-pill">SIZZLING FRESH EVERY ORDER</span>
+        <h2>Mainit, Malasa, at Diretso sa Plate Mo</h2>
+        <p>
+          From classic pork sisig and beef salpicao to buttered gambas,
+          choose your favorite sizzling meals and enjoy freshly prepared food.
+        </p>
+        <div class="hero-highlights">
+          <span>Cast-Iron Sizzle</span>
+          <span>Custom Spice Level</span>
+          <span>Instant Order Reference</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img id="hero-sizzle-img" class="hero-img" alt="Sizzling food">
+      </div>
+    </div>
+
+    <div class="section-head">
+      <div>
+        <h2>Sizzling Menu</h2>
+        <p>Choose your favorite dishes and add them to your cart.</p>
+      </div>
+
+      <div class="controls-row">
+        <input type="search" id="menu-search" placeholder="Search dishes...">
+        <select id="category-filter">
+          <option value="all">All Categories</option>
+          <option value="Pork & Beef">Pork & Beef</option>
+          <option value="Chicken & Seafood">Chicken & Seafood</option>
+          <option value="Sides & Drinks">Sides & Drinks</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="order-layout">
+      <div id="menu-grid" class="menu-grid"></div>
+
+      <aside class="cart-panel">
+        <div class="cart-header">
+          <h3>Your Order Cart</h3>
+          <span id="cart-count-badge" class="cart-badge">0 items</span>
+        </div>
+
+        <div id="cart-items" class="cart-items">
+          <p class="empty-text">Your cart is empty.</p>
+        </div>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">₱0.00</strong>
+          </div>
+          <div class="summary-row">
+            <span>Packaging (₱15/item)</span>
+            <strong id="cart-packaging">₱0.00</strong>
+          </div>
+          <div class="summary-row total-row">
+            <span>Total</span>
+            <strong id="cart-total">₱0.00</strong>
+          </div>
+        </div>
+
+        <form id="checkout-form" novalidate>
+          <h4>Customer & Delivery Details</h4>
+
+          <div class="form-group">
+            <label for="customer-name">Full Name *</label>
+            <input type="text" id="customer-name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="customer-phone">Mobile Number *</label>
+            <input type="tel" id="customer-phone" placeholder="09XXXXXXXXX" required>
+          </div>
+
+          <div class="form-group">
+            <label for="order-type">Order Type *</label>
+            <select id="order-type">
+              <option value="Delivery">Delivery</option>
+              <option value="Pickup">Store Pickup</option>
+            </select>
+          </div>
+
+          <div class="form-group" id="address-group">
+            <label for="customer-address">Delivery Address *</label>
+            <textarea id="customer-address" rows="2"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label for="spice-level">Spice Preference</label>
+            <select id="spice-level">
+              <option>Mild</option>
+              <option selected>Medium Spicy</option>
+              <option>Extra Hot</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="order-notes">Special Instructions</label>
+            <input type="text" id="order-notes" placeholder="Extra gravy, no onions...">
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            Place Sizzling Order
+          </button>
+        </form>
+      </aside>
+    </div>
+
+    <div id="confirmation-box" class="confirmation-box hidden"></div>
+  </section>
+
+  <!-- MY ORDERS -->
+  <section id="orders-section" class="page-section">
+    <div class="section-head">
+      <div>
+        <h2>My Orders</h2>
+        <p>Track your submitted orders and check their status.</p>
+      </div>
+      <input type="search" id="customer-order-search"
+        placeholder="Search reference or name...">
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Customer</th>
+            <th>Items</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="customer-orders-tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CUSTOMER ACCOUNT -->
+  <section id="account-section" class="page-section">
+
+    <div id="customer-logged-in-card" class="auth-card hidden">
+      <h2>My Customer Profile</h2>
+      <p id="logged-in-summary"></p>
+      <button type="button" id="go-order-btn" class="btn btn-primary">Order Now</button>
+      <button type="button" id="customer-logout-btn" class="btn btn-danger-outline">Logout</button>
+    </div>
+
+    <div id="customer-auth-wrapper" class="auth-layout">
+
+      <div class="admin-panel">
+        <h2>Customer Sign In</h2>
+        <p class="empty-text">Login to access your customer account.</p>
+
+        <form id="customer-login-form" novalidate>
+          <div class="form-group">
+            <label>Email Address </label>
+            <input type="email" id="login-email">
+          </div>
+          <div class="form-group">
+            <label>Password </label>
+            <input type="password" id="login-password">
+          </div>
+          <button class="btn btn-primary btn-full">Sign In</button>
+        </form>
+      </div>
+
+      <div class="admin-panel">
+        <h2>Create Account</h2>
+        <p class="empty-text">Register for a free customer account.</p>
+
+        <form id="customer-register-form" novalidate>
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" id="reg-name" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address </label>
+            <input type="email" id="reg-email" required>
+          </div>
+
+<div class="form-group">
+                    <label for="contact">Contact Number </label>
+                    <input
+                        id="contact"
+                        type="text"
+                        pattern="\d{11}"
+                        maxlength="11"
+                        inputmode="numeric"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                        placeholder="09123456789"
+                        required>
+</div>
+
+          </div>
+
+          <div class="form-group">
+            <label>Default Delivery Address </label>
+            <textarea id="reg-address" required></textarea>
+          </div>
+          <div class="form-group">
+            <label>Password (minimum 6 characters) </label>
+            <input type="password" id="reg-password" required>
+          </div>
+          <button class="btn btn-primary btn-full">Create Account</button>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section id="admin-section" class="page-section">
+
+    <div id="admin-login-card" class="auth-card">
+      <h2>Admin Login</h2>
+      <p>Sign in to manage customer orders and menu availability.</p>
+
+      <div class="demo-creds">
+        <strong>Demo Credentials</strong><br>
+        Username: <code>admin</code><br>
+        Password: <code>sizzling123</code>
+      </div>
+
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label>Username *</label>
+          <input type="text" id="admin-username" required>
+        </div>
+        <div class="form-group">
+          <label>Password *</label>
+          <input type="password" id="admin-password" required>
+        </div>
+        <button class="btn btn-primary btn-full">Sign In as Admin</button>
+      </form>
+    </div>
+
+    <div id="admin-dashboard" class="hidden">
+
+      <div class="section-head">
+        <div>
+          <h2>Admin Dashboard</h2>
+          <p>Manage orders, menu items, and sales information.</p>
+        </div>
+
+        <div class="controls-row">
+          <button id="export-json-btn" class="btn btn-secondary">Export JSON</button>
+
+          <label class="btn btn-secondary file-label">
+            Import JSON
+            <input type="file" id="import-json-input" accept="application/json" hidden>
+          </label>
+
+          <button id="reset-demo-btn" class="btn btn-danger-outline">Reset Demo Data</button>
+          <button id="admin-logout-btn" class="btn btn-dark">Logout</button>
+        </div>
+      </div>
+
+      <div id="admin-stats" class="stats-grid"></div>
+
+      <div class="admin-panel">
+        <div class="panel-header">
+          <h3>Orders Management</h3>
+          <div class="controls-row">
+            <input type="search" id="admin-order-search" placeholder="Search orders...">
+            <select id="admin-status-filter">
+              <option value="all">All Statuses</option>
+              <option>Pending</option>
+              <option>Preparing</option>
+              <option>Completed</option>
+              <option>Cancelled</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Reference</th>
+                <th>Customer & Type</th>
+                <th>Items & Notes</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Manage</th>
+              </tr>
+            </thead>
+            <tbody id="admin-orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="admin-panel">
+        <h3>Add New Sizzling Menu Item</h3>
+
+        <form id="add-menu-form" class="inline-form" novalidate>
+          <div class="form-group">
+            <label>Dish Name *</label>
+            <input type="text" id="new-dish-name" required>
+          </div>
+
+          <div class="form-group">
+            <label>Category *</label>
+            <select id="new-dish-category">
+              <option>Pork & Beef</option>
+              <option>Chicken & Seafood</option>
+              <option>Sides & Drinks</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Price (₱) *</label>
+            <input type="number" id="new-dish-price" min="1" step="0.01" required>
+          </div>
+
+          <div class="form-group">
+            <label>Description *</label>
+            <input type="text" id="new-dish-desc" required>
+          </div>
+
+          <button class="btn btn-primary">Add Dish</button>
+        </form>
+
+        <div id="admin-menu-list" class="admin-menu-list"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about-section" class="page-section">
+    <div class="about-card">
+      <h2>About Sizzling Plate Hub</h2>
+      <p>
+        Sizzling Plate Hub is an online ordering system prototype
+        for a sizzling restaurant. Customers can browse dishes,
+        register accounts, place orders, and track order status.
+      </p>
+
+      <h3>How to Use</h3>
+      <ol class="guide-list">
+        <li>Create an account or login.</li>
+        <li>Choose your favorite sizzling dishes.</li>
+        <li>Add dishes to your cart and adjust quantities.</li>
+        <li>Complete your delivery or pickup information.</li>
+        <li>Place your order and save your reference number.</li>
+        <li>Admin can manage orders and update their status.</li>
+      </ol>
+
+      <h3>Admin Demo Account</h3>
+      <p>Username: <code>admin</code></p>
+      <p>Password: <code>sizzling123</code></p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>Sizzling Plate Hub • Cast-Iron Sizzling & Online Ordering System</p>
+    <p>© 2026 Sizzling Plate Hub. All Rights Reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
